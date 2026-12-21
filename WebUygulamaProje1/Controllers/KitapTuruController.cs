@@ -23,5 +23,14 @@ namespace WebUygulamaProje1.Controllers
         {
             return View();
         }
+
+        [HttpPost]
+        public IActionResult Ekle(KitapTuru kitapTuru)
+        {
+            if(ModelState.IsValid)
+            _uygulamaDbContext.KitapTurleri.Add(kitapTuru);
+            _uygulamaDbContext.SaveChanges();//savechanges() yapmazsanız bilgileriniz veri tabanına eklenmez.
+            return RedirectToAction("Index","KitapTuru");
+        }
     }
 }
