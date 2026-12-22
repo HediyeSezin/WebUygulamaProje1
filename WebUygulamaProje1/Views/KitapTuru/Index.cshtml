@@ -11,14 +11,22 @@
              <tr>
                 <th>Id</th>
                 <th>Kitap Türü</th>
+                <th></th>
+                <th></th>
              </tr>
         </thead>
         <tbody>
             @foreach(var kitapTuru in Model)
             {
                 <tr>
-                    <th>@kitapTuru.Id</th>
-                    <th>@kitapTuru.Ad</th>
+                    <td>@kitapTuru.Id</td>
+                    <td>@kitapTuru.Ad</td>
+                    <td>
+                        <a asp-controller="KitapTuru" asp-action="Guncelle" type="button" class="btn btn-sucess"style="width:150px">Güncelle</a>
+                    </td>
+                    <td>
+                        <a asp-controller="KitapTuru" asp-action="Sil" type="button" class="btn btn-danger" style="width:150px">Sil</a>
+                    </td>
                 </tr>
             }
 

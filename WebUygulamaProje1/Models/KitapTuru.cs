@@ -9,7 +9,7 @@ namespace WebUygulamaProje1.Models
         [Key] //primary key yapar
         public int Id { get; set; }
 
-        [Required] //not null yapar
+        [Required(ErrorMessage ="Kitap Tür Adı boş bırakılamaz!")] //not null yapar
         [MaxLength(25)]
         [DisplayName("Kitap Türü Adı")]
         public string Ad { get; set; }
