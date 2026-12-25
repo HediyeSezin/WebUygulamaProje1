@@ -8,7 +8,7 @@ namespace WebUygulamaProje1.Controllers
     public class KitapTuruController : Controller
     {
         private readonly UygulamaDbContext _uygulamaDbContext;
-       
+
         public KitapTuruController(UygulamaDbContext context)
         {
             _uygulamaDbContext = context;
@@ -27,8 +27,8 @@ namespace WebUygulamaProje1.Controllers
         [HttpPost]
         public IActionResult Ekle(KitapTuru kitapTuru)
         {
-            
-            
+
+
 
             if (ModelState.IsValid)
             {
@@ -37,11 +37,11 @@ namespace WebUygulamaProje1.Controllers
                 return RedirectToAction("Index", "KitapTuru");
             }
             return View();
-            
+
         }
         public IActionResult Guncelle(int? id)
         {
-            if(id==null || id == 0)
+            if (id == null || id == 0)
             {
                 return NotFound();
             }
@@ -50,7 +50,7 @@ namespace WebUygulamaProje1.Controllers
             {
                 return NotFound();
             }
-            
+
             return View(kitapTuruVt);
         }
 
@@ -68,6 +68,34 @@ namespace WebUygulamaProje1.Controllers
             }
             return View();
 
+        }
+        //GET ACTİON
+        //Bu kısım Sil butonuna basıldığında gelen kısımdır.
+        public IActionResult Sil(int? id)
+        {
+            if (id == null || id == 0)
+            {
+                return NotFound();
+            }
+            KitapTuru? kitapTuruVt = _uygulamaDbContext.KitapTurleri.Find(id);
+            if (kitapTuruVt == null)
+            {
+                return NotFound();
+            }
+
+            return View(kitapTuruVt);
+        }
+        [HttpPost, ActionName("Sil")]//Bu kısım Kitap Türü Sil butonuna basıldığında silen kısımdır.
+        public IActionResult SilPOST(int? id)
+        {
+            KitapTuru? kitapTuru = _uygulamaDbContext.KitapTurleri.Find(id);
+            if (kitapTuru == null)
+            {
+                return NotFound();
+            }
+            _uygulamaDbContext.KitapTurleri.Remove(kitapTuru);
+            _uygulamaDbContext.SaveChanges();
+            return RedirectToAction("Index", "KitapTuru");
         }
     }
 }

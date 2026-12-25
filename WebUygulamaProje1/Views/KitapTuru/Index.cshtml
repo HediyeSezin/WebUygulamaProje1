@@ -22,10 +22,10 @@
                     <td>@kitapTuru.Id</td>
                     <td>@kitapTuru.Ad</td>
                     <td>
-                        <a asp-controller="KitapTuru" asp-action="Guncelle" asp-route-id="@kitapTuru.Id" type="button" class="btn btn-sucess" style="width:250px">Güncelle</a>
+                        <a asp-controller="KitapTuru" asp-action="Guncelle" asp-route-id="@kitapTuru.Id" type="button" class="btn btn-success" style="width:250px">Güncelle</a>
                     </td>
                     <td>
-                        <a asp-controller="KitapTuru" asp-action="Sil" type="button" class="btn btn-danger" style="width:250px">Sil</a>
+                        <a asp-controller="KitapTuru" asp-action="Sil" asp-route-id="@kitapTuru.Id" type="button" class="btn btn-danger" style="width:250px">Sil</a>
                     </td>
                 </tr>
             }
