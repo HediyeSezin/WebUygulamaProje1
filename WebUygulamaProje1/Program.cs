@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using WebUygulamaProje1.Models;
 using WebUygulamaProje1.Utility;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<UygulamaDbContext>(options=>options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+//_kitapTuruRepository nesnesi => Dependency Injection
+builder.Services.AddScoped<IKitapTuruRepository, KitapTuruRepository>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

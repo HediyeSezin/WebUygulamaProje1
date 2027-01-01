@@ -7,15 +7,15 @@ namespace WebUygulamaProje1.Controllers
 {
     public class KitapTuruController : Controller
     {
-        private readonly UygulamaDbContext _uygulamaDbContext;
+        private readonly IKitapTuruRepository _kitapTuruRepository;
 
-        public KitapTuruController(UygulamaDbContext context)
+        public KitapTuruController(IKitapTuruRepository context)
         {
-            _uygulamaDbContext = context;
+            _kitapTuruRepository = context;
         }
         public IActionResult Index()
         {
-            List<KitapTuru> objKitapTuruList = _uygulamaDbContext.KitapTurleri.ToList();
+            List<KitapTuru> objKitapTuruList = _kitapTuruRepository.GetAll().ToList();
             return View(objKitapTuruList);
         }
 
@@ -28,12 +28,11 @@ namespace WebUygulamaProje1.Controllers
         public IActionResult Ekle(KitapTuru kitapTuru)
         {
 
-
-
-            if (ModelState.IsValid)
+          if (ModelState.IsValid)
             {
-                _uygulamaDbContext.KitapTurleri.Add(kitapTuru);
-                _uygulamaDbContext.SaveChanges();//savechanges() yapmazsanız bilgileriniz veri tabanına eklenmez.
+                _kitapTuruRepository.Ekle(kitapTuru);
+                _kitapTuruRepository.Kaydet();//savechanges() yapmazsanız bilgileriniz veri tabanına eklenmez.
+                TempData["basarili"] = "Yeni Kitap Türü başarıyla oluşturuldu!";
                 return RedirectToAction("Index", "KitapTuru");
             }
             return View();
@@ -45,7 +44,7 @@ namespace WebUygulamaProje1.Controllers
             {
                 return NotFound();
             }
-            KitapTuru? kitapTuruVt = _uygulamaDbContext.KitapTurleri.Find(id);
+            KitapTuru? kitapTuruVt = _kitapTuruRepository.Get(u => u.Id == id); //Expression<Func<T, bool>> filtre
             if (kitapTuruVt == null)
             {
                 return NotFound();
@@ -58,12 +57,11 @@ namespace WebUygulamaProje1.Controllers
         public IActionResult Guncelle(KitapTuru kitapTuru)
         {
 
-
-
             if (ModelState.IsValid)
             {
-                _uygulamaDbContext.KitapTurleri.Update(kitapTuru);
-                _uygulamaDbContext.SaveChanges();//savechanges() yapmazsanız bilgileriniz veri tabanına eklenmez.
+                _kitapTuruRepository.Guncelle(kitapTuru);
+                _kitapTuruRepository.Kaydet();//savechanges() yapmazsanız bilgileriniz veri tabanına eklenmez.
+                TempData["basarili"] = "Yeni Kitap Türü başarıyla güncellendi!";
                 return RedirectToAction("Index", "KitapTuru");//Listeyi tekrar görüyoruz.
             }
             return View();
@@ -77,7 +75,7 @@ namespace WebUygulamaProje1.Controllers
             {
                 return NotFound();
             }
-            KitapTuru? kitapTuruVt = _uygulamaDbContext.KitapTurleri.Find(id);
+            KitapTuru? kitapTuruVt = _kitapTuruRepository.Get(u => u.Id == id);
             if (kitapTuruVt == null)
             {
                 return NotFound();
@@ -88,13 +86,14 @@ namespace WebUygulamaProje1.Controllers
         [HttpPost, ActionName("Sil")]//Bu kısım Kitap Türü Sil butonuna basıldığında silen kısımdır.
         public IActionResult SilPOST(int? id)
         {
-            KitapTuru? kitapTuru = _uygulamaDbContext.KitapTurleri.Find(id);
+            KitapTuru? kitapTuru = _kitapTuruRepository.Get(u => u.Id == id);
             if (kitapTuru == null)
             {
                 return NotFound();
             }
-            _uygulamaDbContext.KitapTurleri.Remove(kitapTuru);
-            _uygulamaDbContext.SaveChanges();
+            _kitapTuruRepository.Sil(kitapTuru);
+            _kitapTuruRepository.Kaydet();
+            TempData["basarili"] = "Kayıt Silme işlemi başarılı!";
             return RedirectToAction("Index", "KitapTuru");
         }
     }
